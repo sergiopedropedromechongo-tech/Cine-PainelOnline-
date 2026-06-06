@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, user-scalable=no">
+    <title>Cinema App - Painel Administrativo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #a0a0c0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            font-size: 13px;
+            font-weight: 500;
+            color: #8888aa;
+        }
+
+        /* Abas */
+        .tabs-wrapper {
+            background: rgba(255,255,255,0.06);
+            border-radius: 50px;
+            padding: 6px;
+            margin-bottom: 28px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: #ccccdd;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: #ffffff;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(102,126,234,0.3);
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .card-header h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        /* Grids */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        /* Formulários */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #bbbbdd;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(0,0,0,0.3);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.15);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #555577;
+        }
+
+        select option {
+            background: #1a1a2e;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102,126,234,0.35);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+        }
+
+        .btn-sm {
+            padding: 6px 16px;
+            font-size: 11px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.08);
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Tabelas */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        th {
+            background: rgba(255,255,255,0.04);
+            font-weight: 800;
+            color: #ddddff;
+        }
+
+        .badge {
+            padding: 3px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .badge-active {
+            background: rgba(34,197,94,0.2);
+            color: #4ade80;
+            border: 1px solid rgba(74,222,128,0.3);
+        }
+
+        .badge-expired {
+            background: rgba(239,68,68,0.2);
+            color: #f87171;
+            border: 1px solid rgba(248,113,113,0.3);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #aaaacc;
+            margin-top: 6px;
+        }
+
+        /* Apps Grid */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .app-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .app-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .app-image {
+            height: 120px;
+            background: linear-gradient(135deg, rgba(102,126,234,0.2), rgba(118,75,162,0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+        }
+
+        .app-info {
+            padding: 14px;
+        }
+
+        .app-info h4 {
+            font-size: 14px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .app-info p {
+            font-size: 11px;
+            font-weight: 500;
+            color: #aaaacc;
+        }
+
+        .app-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.08);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        /* Dialog Item */
+        .dialog-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: linear-gradient(135deg, #1a1a2e, #0f0f1a);
+            border-radius: 24px;
+            padding: 28px;
+            max-width: 480px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .modal h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .modal-close {
+            float: right;
+            background: none;
+            color: #8888aa;
+            font-size: 26px;
+            padding: 0;
+            margin-top: -18px;
+        }
+
+        .modal-close:hover {
+            background: none;
+            color: #ffffff;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+            justify-content: center;
+        }
+
+        .quick-btn {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 40px;
+            padding: 10px 24px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quick-btn:hover {
+            background: rgba(255,255,255,0.12);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Content Item */
+        .content-item-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px;
+            }
+            .tab-btn {
+                padding: 8px 18px;
+                font-size: 12px;
+            }
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Cinema App</h1>
+            <p>Painel Administrativo</p>
+        </div>
+
+        <div class="tabs-wrapper">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+                <button class="tab-btn" data-tab="contas">Contas</button>
+                <button class="tab-btn" data-tab="conteudos">Conteúdos</button>
+                <button class="tab-btn" data-tab="dialogos">Diálogos</button>
+                <button class="tab-btn" data-tab="sistema">Sistema</button>
+                <button class="tab-btn" data-tab="pendentes">Pendentes</button>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboardSection" class="section active">
+            <div class="quick-actions">
+                <div class="quick-btn" onclick="openNewAppModal()">+ Novo App</div>
+                <div class="quick-btn" onclick="openDialogModal()">Enviar Diálogo</div>
+                <div class="quick-btn" id="maintenanceQuickBtn" onclick="toggleMaintenanceMode()">Modo Manutenção</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-number" id="statTotalApps">0</div><div class="stat-label">Total Apps</div></div>
+                <div class="stat-card"><div class="stat-number" id="statTotalContas">0</div><div class="stat-label">Total Contas</div></div>
+                <div class="stat-card"><div class="stat-number" id="statContasAtivas">0</div><div class="stat-label">Contas Ativas</div></div>
+                <div class="stat-card"><div class="stat-number" id="statPendentes">0</div><div class="stat-label">Pendentes</div></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h2>Apps Populares</h2></div>
+                <div class="apps-grid" id="appsGrid"></div>
+            </div>
+        </div>
+
+        <!-- Contas -->
+        <div id="contasSection" class="section">
+            <div class="card">
+                <div class="card-header"><h2>Criar Nova Conta</h2></div>
+                <div class="grid-2">
+                    <div>
+                        <div class="form-group"><label>Username</label><input type="text" id="newUsername" placeholder="Digite o username"></div>
+                        <div class="form-group"><label>Senha</label><input type="text" id="newPassword" placeholder="Digite a senha"></div>
+                    </div>
+                    <div>
+                        <div class="form-group"><label>Duração (dias)</label><input type="number" id="newDurationDays" placeholder="30" value="30"></div>
+                        <div class="form-group"><button onclick="createAccount()">Criar Conta</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h2>Contas Cadastradas</h2></div>
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>Usuário</th><th>Senha</th><th>Expiração</th><th>Status</th><th>Ações</th></tr></thead>
+                        <tbody id="accountsList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conteúdos -->
+        <div id="conteudosSection" class="section">
+            <div class="card">
+                <div class="card-header"><h2>Adicionar Conteúdo</h2></div>
+                <div class="grid-2">
+                    <div>
+                        <div class="form-group"><label>Categoria</label><select id="contentCategory"><option value="canais">Canais</option><option value="filmes">Filmes</option><option value="series">Séries</option></select></div>
+                        <div class="form-group"><label>Título</label><input type="text" id="contentTitle" placeholder="Digite o título"></div>
+                        <div class="form-group"><label>Descrição</label><textarea id="contentDesc" rows="3" placeholder="Digite a descrição"></textarea></div>
+                    </div>
+                    <div>
+                        <div class="form-group"><label>Link da Imagem</label><input type="text" id="contentImage" placeholder="https://..."></div>
+                        <div class="form-group"><label>Link do Vídeo</label><input type="text" id="contentVideo" placeholder="URL do stream"></div>
+                        <div class="form-group"><button onclick="addContent()">Adicionar Conteúdo</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card"><div class="card-header"><h2>Lista de Conteúdos</h2></div><div id="allContentsList"></div></div>
+        </div>
+
+        <!-- Diálogos -->
+        <div id="dialogosSection" class="section">
+            <div class="card"><div class="card-header"><h2>Diálogos Enviados</h2></div><div id="dialogsList"></div></div>
+        </div>
+
+        <!-- Sistema -->
+        <div id="sistemaSection" class="section">
+            <div class="card">
+                <div class="card-header"><h2>Configurações do Sistema</h2></div>
+                <div class="form-group"><label>Status do Sistema</label><select id="systemStatusSelect"><option value="active">Ativo</option><option value="maintenance">Manutenção</option></select></div>
+                <div class="form-group"><label>Mensagem de Manutenção</label><input type="text" id="maintenanceMsg" placeholder="Digite a mensagem"></div>
+                <button onclick="saveSystemSettings()">Salvar Configurações</button>
+            </div>
+        </div>
+
+        <!-- Pendentes -->
+        <div id="pendentesSection" class="section">
+            <div class="card">
+                <div class="card-header"><h2>Contas Pendentes</h2></div>
+                <div class="table-responsive">
+                    <table><thead><tr><th>Usuário</th><th>Data Solicitação</th><th>Ações</th></tr></thead><tbody id="pendingList"></tbody></table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Editar Conta (COMPLETO) -->
+    <div id="editAccountModal" class="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeEditAccountModal()">&times;</button>
+            <h3>Editar Conta</h3>
+            <input type="hidden" id="editAccountOriginalUsername">
+            <div class="form-group"><label>Username</label><input type="text" id="editAccountUsername" placeholder="Username"></div>
+            <div class="form-group"><label>Senha</label><input type="text" id="editAccountPassword" placeholder="Senha"></div>
+            <div class="form-group"><label>Duração (dias a partir de hoje)</label><input type="number" id="editAccountDuration" placeholder="Dias"></div>
+            <div class="form-group"><label>Status</label><select id="editAccountStatus"><option value="active">Ativo</option><option value="inactive">Inativo</option></select></div>
+            <button onclick="saveAccountEdit()">Salvar Alterações</button>
+        </div>
+    </div>
+
+    <!-- Modal Novo App -->
+    <div id="newAppModal" class="modal-overlay"><div class="modal"><button class="modal-close" onclick="closeNewAppModal()">&times;</button><h3>Novo App</h3>
+        <div class="form-group"><label>Categoria</label><select id="modalAppCategory"><option value="canais">Canais</option><option value="filmes">Filmes</option><option value="series">Séries</option></select></div>
+        <div class="form-group"><label>Título</label><input type="text" id="modalAppTitle" placeholder="Título"></div>
+        <div class="form-group"><label>Descrição</label><textarea id="modalAppDesc" rows="3" placeholder="Descrição"></textarea></div>
+        <div class="form-group"><label>Link Imagem</label><input type="text" id="modalAppImage" placeholder="https://..."></div>
+        <div class="form-group"><label>Link Vídeo</label><input type="text" id="modalAppVideo" placeholder="URL"></div>
+        <button onclick="saveNewApp()">Adicionar</button>
+    </div></div>
+
+    <!-- Modal Editar App -->
+    <div id="editAppModal" class="modal-overlay"><div class="modal"><button class="modal-close" onclick="closeEditAppModal()">&times;</button><h3>Editar App</h3>
+        <input type="hidden" id="editAppCategory"><input type="hidden" id="editAppId">
+        <div class="form-group"><label>Título</label><input type="text" id="editAppTitle"></div>
+        <div class="form-group"><label>Descrição</label><textarea id="editAppDesc" rows="3"></textarea></div>
+        <div class="form-group"><label>Link Imagem</label><input type="text" id="editAppImage"></div>
+        <div class="form-group"><label>Link Vídeo</label><input type="text" id="editAppVideo"></div>
+        <button onclick="saveEditApp()">Salvar</button>
+    </div></div>
+
+    <!-- Modal Diálogo -->
+    <div id="dialogModal" class="modal-overlay"><div class="modal"><button class="modal-close" onclick="closeDialogModal()">&times;</button><h3>Enviar Diálogo</h3>
+        <div class="form-group"><label>Título</label><input type="text" id="modalDialogTitle" placeholder="Título"></div>
+        <div class="form-group"><label>Mensagem</label><textarea id="modalDialogMsg" rows="3" placeholder="Mensagem"></textarea></div>
+        <div class="form-group"><label>Duração (minutos)</label><select id="modalDialogDuration"><option value="5">5 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option><option value="1440">24 horas</option></select></div>
+        <button onclick="sendQuickDialog()">Enviar</button>
+    </div></div>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyA43U7ilw_-lkrFf9Z0oAf0drLUGSPOglo",
+            authDomain: "painel-4f358.firebaseapp.com",
+            databaseURL: "https://painel-4f358-default-rtdb.firebaseio.com",
+            projectId: "painel-4f358",
+            storageBucket: "painel-4f358.firebasestorage.app"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Navegação
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tab = btn.dataset.tab;
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(tab + 'Section').classList.add('active');
+                if(tab === 'dashboard') loadDashboard();
+                if(tab === 'contas') loadAccounts();
+                if(tab === 'conteudos') loadAllContents();
+                if(tab === 'dialogos') loadDialogs();
+                if(tab === 'pendentes') loadPending();
+            });
+        });
+
+        // Dashboard
+        async function loadDashboard() {
+            const accountsSnap = await database.ref('accounts').once('value');
+            const contentsSnap = await database.ref('contents').once('value');
+            const pendingSnap = await database.ref('pending').once('value');
+            const systemSnap = await database.ref('system').once('value');
+            const accounts = accountsSnap.val();
+            const contents = contentsSnap.val();
+            const pending = pendingSnap.val();
+            const system = systemSnap.val();
+            let activeAccounts = 0;
+            if(accounts) {
+                for(const [_, acc] of Object.entries(accounts)) {
+                    if(acc.status === 'active' && new Date(acc.expiryDate) > new Date()) activeAccounts++;
+                }
+            }
+            const totalContent = contents ? Object.keys(contents).reduce((acc, cat) => acc + (contents[cat] ? Object.keys(contents[cat]).length : 0), 0) : 0;
+            document.getElementById('statTotalApps').innerText = totalContent;
+            document.getElementById('statTotalContas').innerText = accounts ? Object.keys(accounts).length : 0;
+            document.getElementById('statContasAtivas').innerText = activeAccounts;
+            document.getElementById('statPendentes').innerText = pending ? Object.keys(pending).length : 0;
+            
+            const maintenanceBtn = document.getElementById('maintenanceQuickBtn');
+            if(system && system.active === false) {
+                maintenanceBtn.style.background = 'linear-gradient(135deg, #dc2626, #b91c1c)';
+                maintenanceBtn.innerText = 'Manutenção (Ativo)';
+            } else {
+                maintenanceBtn.style.background = 'rgba(255,255,255,0.06)';
+                maintenanceBtn.innerText = 'Modo Manutenção';
+            }
+            await loadAppsGrid();
+        }
+        
+        async function loadAppsGrid() {
+            const snapshot = await database.ref('contents').once('value');
+            const contents = snapshot.val();
+            const grid = document.getElementById('appsGrid');
+            grid.innerHTML = '';
+            if(contents) {
+                for(const cat of ['canais', 'filmes', 'series']) {
+                    if(contents[cat]) {
+                        for(const [id, item] of Object.entries(contents[cat])) {
+                            grid.innerHTML += `<div class="app-card" onclick="openEditApp('${cat}', '${id}')"><div class="app-image">📺</div><div class="app-info"><h4>${item.title}</h4><p>${item.description.substring(0, 40)}...</p><span class="app-badge">${cat === 'canais' ? 'Canal' : cat === 'filmes' ? 'Filme' : 'Série'}</span></div></div>`;
+                        }
+                    }
+                }
+            }
+            if(grid.innerHTML === '') grid.innerHTML = '<p style="text-align:center; color:#8888aa;">Nenhum app adicionado</p>';
+        }
+
+        // Contas
+        async function createAccount() {
+            const username = document.getElementById('newUsername').value.trim();
+            const password = document.getElementById('newPassword').value.trim();
+            const durationDays = parseInt(document.getElementById('newDurationDays').value);
+            if(!username || !password) { alert('Preencha usuário e senha'); return; }
+            const expiryDate = new Date(); expiryDate.setDate(expiryDate.getDate() + durationDays);
+            await database.ref('accounts/' + username).set({ username, password, expiryDate: expiryDate.toISOString(), status: 'active', createdAt: new Date().toISOString() });
+            alert('Conta criada! Expira: ' + expiryDate.toLocaleDateString());
+            document.getElementById('newUsername').value = ''; document.getElementById('newPassword').value = '';
+            loadAccounts(); loadDashboard();
+        }
+        
+        async function loadAccounts() {
+            const snapshot = await database.ref('accounts').once('value');
+            const accounts = snapshot.val();
+            const tbody = document.getElementById('accountsList');
+            tbody.innerHTML = '';
+            if(accounts) {
+                for(const [user, data] of Object.entries(accounts)) {
+                    const expiry = new Date(data.expiryDate);
+                    const isExpired = expiry < new Date();
+                    const status = data.status === 'active' && !isExpired ? 'Ativa' : 'Expirada';
+                    const row = tbody.insertRow();
+                    row.innerHTML = `<td>${data.username}</td><td>${data.password}</td><td>${expiry.toLocaleDateString()}</td><td><span class="badge ${status === 'Ativa' ? 'badge-active' : 'badge-expired'}">${status}</span></td>
+                    <td class="action-btns"><button class="btn-sm" onclick="openEditAccount('${user}')">Editar Tudo</button><button class="btn-sm btn-danger" onclick="deleteAccount('${user}')">Excluir</button><button class="btn-sm" onclick="renewAccount('${user}')">Renovar</button></td>`;
+                }
+            } else { tbody.innerHTML = '<tr><td colspan="5">Nenhuma conta cadastrada</td></tr>'; }
+        }
+
+        // EDITAR CONTA COMPLETO
+        function openEditAccount(username) {
+            document.getElementById('editAccountModal').style.display = 'flex';
+            loadAccountDataForEdit(username);
+        }
+        
+        async function loadAccountDataForEdit(username) {
+            const snapshot = await database.ref('accounts/' + username).once('value');
+            const account = snapshot.val();
+            if(account) {
+                document.getElementById('editAccountOriginalUsername').value = username;
+                document.getElementById('editAccountUsername').value = account.username;
+                document.getElementById('editAccountPassword').value = account.password;
+                const expiry = new Date(account.expiryDate);
+                const daysLeft = Math.ceil((expiry - new Date()) / (1000*60*60*24));
+                document.getElementById('editAccountDuration').value = daysLeft > 0 ? daysLeft : 30;
+                document.getElementById('editAccountStatus').value = account.status || 'active';
+            }
+        }
+        
+        async function saveAccountEdit() {
+            const originalUsername = document.getElementById('editAccountOriginalUsername').value;
+            const newUsername = document.getElementById('editAccountUsername').value.trim();
+            const newPassword = document.getElementById('editAccountPassword').value.trim();
+            const durationDays = parseInt(document.getElementById('editAccountDuration').value);
+            const newStatus = document.getElementById('editAccountStatus').value;
+            
+            if(!newUsername || !newPassword) { alert('Username e senha são obrigatórios'); return; }
+            
+            const expiryDate = new Date();
+            expiryDate.setDate(expiryDate.getDate() + durationDays);
+            
+            const accountData = {
+                username: newUsername,
+                password: newPassword,
+                expiryDate: expiryDate.toISOString(),
+                status: newStatus,
+                updatedAt: new Date().toISOString()
+            };
+            
+            if(originalUsername !== newUsername) {
+                await database.ref('accounts/' + newUsername).set(accountData);
+                await database.ref('accounts/' + originalUsername).remove();
+            } else {
+                await database.ref('accounts/' + originalUsername).update(accountData);
+            }
+            alert('Conta atualizada com sucesso!');
+            closeEditAccountModal();
+            loadAccounts();
+            loadDashboard();
+        }
+        
+        function closeEditAccountModal() { document.getElementById('editAccountModal').style.display = 'none'; }
+        
+        async function deleteAccount(username) {
+            if(confirm('Excluir conta ' + username + '?')) {
+                await database.ref('accounts/' + username).remove();
+                loadAccounts(); loadDashboard();
+            }
+        }
+        
+        async function renewAccount(username) {
+            const days = prompt('Quantos dias para renovar?', '30');
+            if(days && !isNaN(parseInt(days))) {
+                const newExpiry = new Date(); newExpiry.setDate(newExpiry.getDate() + parseInt(days));
+                await database.ref('accounts/' + username).update({ expiryDate: newExpiry.toISOString(), status: 'active' });
+                alert('Conta renovada até ' + newExpiry.toLocaleDateString());
+                loadAccounts();
+            }
+        }
+
+        // Conteúdos
+        async function addContent() {
+            const category = document.getElementById('contentCategory').value;
+            const title = document.getElementById('contentTitle').value.trim();
+            const desc = document.getElementById('contentDesc').value.trim();
+            const image = document.getElementById('contentImage').value.trim();
+            const video = document.getElementById('contentVideo').value.trim();
+            if(!title || !desc) { alert('Preencha título e descrição'); return; }
+            const content = { id: Date.now().toString(), title, description: desc, image: image || 'https://via.placeholder.com/300x200', video: video || '#', category, createdAt: new Date().toISOString() };
+            await database.ref('contents/' + category + '/' + content.id).set(content);
+            alert('Conteúdo adicionado!');
+            document.getElementById('contentTitle').value = ''; document.getElementById('contentDesc').value = ''; document.getElementById('contentImage').value = ''; document.getElementById('contentVideo').value = '';
+            loadAllContents(); loadDashboard();
+        }
+        
+        async function loadAllContents() {
+            const snapshot = await database.ref('contents').once('value');
+            const contents = snapshot.val();
+            const container = document.getElementById('allContentsList');
+            container.innerHTML = '';
+            if(contents) {
+                const cats = ['canais', 'filmes', 'series'];
+                const names = { canais: 'Canais', filmes: 'Filmes', series: 'Séries' };
+                for(const cat of cats) {
+                    if(contents[cat]) {
+                        container.innerHTML += `<h3 style="margin:16px 0 8px 0; color:#ffffff;">${names[cat]}</h3>`;
+                        for(const [id, item] of Object.entries(contents[cat])) {
+                            container.innerHTML += `<div class="content-item-card"><strong>${item.title}</strong><p style="margin:6px 0; font-size:12px;">${item.description.substring(0, 80)}...</p><div class="action-btns"><button class="btn-sm" onclick="openEditApp('${cat}', '${id}')">Editar</button><button class="btn-sm btn-danger" onclick="deleteContent('${cat}', '${id}')">Excluir</button></div></div>`;
+                        }
+                    }
+                }
+            } else { container.innerHTML = '<p>Nenhum conteúdo</p>'; }
+        }
+        
+        async function deleteContent(category, id) {
+            if(confirm('Excluir conteúdo?')) { await database.ref('contents/' + category + '/' + id).remove(); loadAllContents(); loadDashboard(); }
+        }
+        
+        function openEditApp(category, id) {
+            document.getElementById('editAppCategory').value = category;
+            document.getElementById('editAppId').value = id;
+            loadAppData(category, id);
+            document.getElementById('editAppModal').style.display = 'flex';
+        }
+        
+        async function loadAppData(category, id) {
+            const snap = await database.ref('contents/' + category + '/' + id).once('value');
+            const item = snap.val();
+            if(item) {
+                document.getElementById('editAppTitle').value = item.title;
+                document.getElementById('editAppDesc').value = item.description;
+                document.getElementById('editAppImage').value = item.image || '';
+                document.getElementById('editAppVideo').value = item.video || '';
+            }
+        }
+        
+        async function saveEditApp() {
+            const category = document.getElementById('editAppCategory').value;
+            const id = document.getElementById('editAppId').value;
+            await database.ref('contents/' + category + '/' + id).update({
+                title: document.getElementById('editAppTitle').value,
+                description: document.getElementById('editAppDesc').value,
+                image: document.getElementById('editAppImage').value,
+                video: document.getElementById('editAppVideo').value
+            });
+            alert('App atualizado!');
+            closeEditAppModal();
+            loadAllContents(); loadDashboard();
+        }
+        
+        function closeEditAppModal() { document.getElementById('editAppModal').style.display = 'none'; }
+        
+        // Modal Novo App
+        function openNewAppModal() { document.getElementById('newAppModal').style.display = 'flex'; }
+        function closeNewAppModal() { document.getElementById('newAppModal').style.display = 'none'; }
+        
+        async function saveNewApp() {
+            const category = document.getElementById('modalAppCategory').value;
+            const title = document.getElementById('modalAppTitle').value.trim();
+            const desc = document.getElementById('modalAppDesc').value.trim();
+            const image = document.getElementById('modalAppImage').value.trim();
+            const video = document.getElementById('modalAppVideo').value.trim();
+            if(!title || !desc) { alert('Preencha título e descrição'); return; }
+            const content = { id: Date.now().toString(), title, description: desc, image: image || 'https://via.placeholder.com/300x200', video: video || '#', category, createdAt: new Date().toISOString() };
+            await database.ref('contents/' + category + '/' + content.id).set(content);
+            alert('App adicionado!');
+            closeNewAppModal();
+            loadDashboard(); loadAllContents();
+        }
+        
+        // Diálogos
+        function openDialogModal() { document.getElementById('dialogModal').style.display = 'flex'; }
+        function closeDialogModal() { document.getElementById('dialogModal').style.display = 'none'; }
+        
+        async function sendQuickDialog() {
+            const title = document.getElementById('modalDialogTitle').value.trim();
+            const message = document.getElementById('modalDialogMsg').value.trim();
+            const duration = parseInt(document.getElementById('modalDialogDuration').value);
+            if(!title || !message) { alert('Preencha título e mensagem'); return; }
+            const dialog = { id: Date.now().toString(), title, message, duration, expiresAt: new Date(Date.now() + duration*60000).toISOString(), createdAt: new Date().toISOString() };
+            await database.ref('dialogs/' + dialog.id).set(dialog);
+            alert('Diálogo enviado!');
+            closeDialogModal();
+            loadDialogs();
+        }
+        
+        async function loadDialogs() {
+            const snap = await database.ref('dialogs').once('value');
+            const dialogs = snap.val();
+            const container = document.getElementById('dialogsList');
+            container.innerHTML = '';
+            if(dialogs) {
+                for(const [id, d] of Object.entries(dialogs)) {
+                    container.innerHTML += `<div class="dialog-item"><strong>${d.title}</strong><p style="margin:8px 0;">${d.message}</p><small>Expira: ${new Date(d.expiresAt).toLocaleString()}</small><div style="margin-top:10px;"><button class="btn-sm btn-danger" onclick="deleteDialog('${id}')">Excluir</button></div></div>`;
+                }
+            } else { container.innerHTML = '<p>Nenhum diálogo ativo</p>'; }
+        }
+        
+        async function deleteDialog(id) { await database.ref('dialogs/' + id).remove(); loadDialogs(); }
+        
+        // Sistema
+        async function toggleMaintenanceMode() {
+            const snap = await database.ref('system').once('value');
+            const system = snap.val();
+            const isActive = system ? system.active !== false : true;
+            await database.ref('system/active').set(!isActive);
+            alert(!isActive ? 'Sistema ativado' : 'Sistema em manutenção');
+            loadDashboard();
+        }
+        
+        async function saveSystemSettings() {
+            await database.ref('system').set({ active: document.getElementById('systemStatusSelect').value === 'active', maintenanceMessage: document.getElementById('maintenanceMsg').value });
+            alert('Configurações salvas!');
+            loadDashboard();
+        }
+        
+        async function loadSystemSettings() {
+            const snap = await database.ref('system').once('value');
+            const system = snap.val();
+            if(system) {
+                document.getElementById('systemStatusSelect').value = system.active === true ? 'active' : 'maintenance';
+                document.getElementById('maintenanceMsg').value = system.maintenanceMessage || '';
+            }
+        }
+        
+        // Pendentes
+        async function loadPending() {
+            const snap = await database.ref('pending').once('value');
+            const pendings = snap.val();
+            const container = document.getElementById('pendingList');
+            container.innerHTML = '';
+            if(pendings) {
+                for(const [user, data] of Object.entries(pendings)) {
+                    container.innerHTML += `<tr><td>${user}</td><td>${new Date(data.requestDate).toLocaleString()}</td><td><button class="btn-sm" onclick="approveAccount('${user}')">Aprovar</button></td></tr>`;
+                }
+            } else { container.innerHTML = '<tr><td colspan="3">Nenhuma conta pendente</td></tr>'; }
+        }
+        
+        async function approveAccount(username) {
+            const snap = await database.ref('pending/' + username).once('value');
+            const pending = snap.val();
+            if(pending) {
+                const expiryDate = new Date(); expiryDate.setDate(expiryDate.getDate() + 30);
+                await database.ref('accounts/' + username).set({ username, password: pending.password, expiryDate: expiryDate.toISOString(), status: 'active', createdAt: new Date().toISOString() });
+                await database.ref('pending/' + username).remove();
+                alert('Conta aprovada!');
+                loadPending(); loadAccounts(); loadDashboard();
+            }
+        }
+        
+        loadDashboard(); loadSystemSettings();
+    </script>
+</body>
+</html>
